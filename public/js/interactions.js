@@ -431,6 +431,12 @@ window.addEventListener('load', () => {
   /* ══════════════════════════════════════════════════
      14. TESTIMONIAL CARDS
      ══════════════════════════════════════════════════ */
+  gsap.from('.client-testimony-card', {
+    scrollTrigger: { trigger: '.client-testimonials-grid', start: 'top 80%', toggleActions: 'play none none none' },
+    opacity: 0, y: 50,
+    stagger: 0.15, duration: 1, ease: 'power3.out',
+  });
+
   gsap.from('.testimonial-card', {
     scrollTrigger: { trigger: '.testimonials-grid', start: 'top 80%', toggleActions: 'play none none none' },
     opacity: 0, y: 50,

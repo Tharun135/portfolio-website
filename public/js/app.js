@@ -423,3 +423,32 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     }, 80);
   });
 })();
+/* ----------------------------------------------------------------
+   13. TESTIMONIAL TABS
+   ---------------------------------------------------------------- */
+(function initTestimonialTabs() {
+  const cards = document.querySelectorAll('.client-testimony-card');
+  cards.forEach(card => {
+    const tabs = card.querySelectorAll('.testimony-tab');
+    const contents = card.querySelectorAll('.testimony-content');
+    
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active from all tabs
+        tabs.forEach(t => t.classList.remove('active'));
+        // Add active to clicked tab
+        tab.classList.add('active');
+        
+        const format = tab.getAttribute('data-format');
+        
+        // Hide all contents
+        contents.forEach(c => c.classList.remove('active'));
+        // Show matching content
+        const targetContent = card.querySelector(`.mode-${format}`);
+        if(targetContent) {
+          targetContent.classList.add('active');
+        }
+      });
+    });
+  });
+})();

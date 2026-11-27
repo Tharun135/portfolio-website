@@ -1485,3 +1485,194 @@ textarea.form-control { resize: vertical; min-height: 140px; }
   .integrations-band { padding: 1.25rem 1rem; }
   .integrations-logos { gap: 0.75rem; }
 }
+
+/* ----------------------------------------------------------------
+   23. CLIENT TESTIMONIALS SECTION
+   ---------------------------------------------------------------- */
+.client-testimonials-section {
+  padding: clamp(4rem, 8vw, 7rem) 0;
+  background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.05) 0%, transparent 60%), var(--clr-bg-dark);
+}
+
+.client-testimonials-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.client-testimony-card {
+  background: var(--clr-bg-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-md);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-mid), box-shadow var(--t-mid), border-color var(--t-mid);
+  position: relative;
+  overflow: hidden;
+}
+
+.client-testimony-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--clr-accent), var(--clr-accent-2));
+  opacity: 0.5;
+  transition: opacity var(--t-mid);
+}
+
+.client-testimony-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(168, 85, 247, 0.3);
+}
+.client-testimony-card:hover::before {
+  opacity: 1;
+}
+
+.client-testimony-header {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 0.5rem;
+  z-index: 2;
+}
+
+.testimony-tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+  background: rgba(0,0,0,0.6);
+  padding: 4px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.testimony-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--clr-text-dim);
+  padding: 0.4rem 1rem;
+  border-radius: var(--r-sm);
+  cursor: none;
+  transition: all var(--t-fast);
+}
+.testimony-tab:hover {
+  color: var(--clr-text-h);
+  background: rgba(255,255,255,0.05);
+}
+.testimony-tab.active {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(34, 211, 238, 0.2));
+  color: var(--clr-text-h);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.1);
+}
+
+.client-author-info {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  z-index: 2;
+}
+
+.client-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(34, 211, 238, 0.15));
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-accent-2);
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.1);
+  flex-shrink: 0;
+}
+.client-avatar svg {
+  width: 26px;
+  height: 26px;
+}
+
+.client-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.client-name {
+  font-size: 1.25rem;
+  color: var(--clr-text-h);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.client-role {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--clr-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.client-content-area {
+  position: relative;
+  min-height: 80px; 
+  z-index: 2;
+}
+.testimony-content {
+  display: none;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--clr-text);
+  animation: fadeIn 0.3s ease-out;
+}
+.testimony-content.active {
+  display: block;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.testimony-content.mode-normal {
+  font-family: var(--font-sans);
+  font-style: italic;
+  padding: 1.25rem;
+  background: rgba(0,0,0,0.25);
+  border-radius: var(--r-sm);
+  border-left: 2px solid rgba(255,255,255,0.1);
+}
+.testimony-content pre {
+  margin: 0;
+  padding: 1.5rem;
+  background: #050608;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-sm);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #a9b7c6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.testimony-content.mode-markdown pre { color: #8ab4f8; }
+.testimony-content.mode-xml pre { color: #f9aec4; }
+
+@media (max-width: 600px) {
+  .client-testimony-card {
+    padding: 1.5rem;
+  }
+  .testimony-tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .testimony-tab {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
