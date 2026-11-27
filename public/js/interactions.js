@@ -21,6 +21,7 @@ window.addEventListener('load', () => {
     smoothTouch: false,
     touchMultiplier: 1.5,
   });
+  window.lenis = lenis;
 
   // Hook Lenis into GSAP ticker
   gsap.ticker.add(time => lenis.raf(time * 1000));

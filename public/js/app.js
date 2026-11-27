@@ -62,7 +62,31 @@
 })();
 
 /* ----------------------------------------------------------------
-   3. NAVBAR — scroll-based transparency
+   3. BACK TO TOP
+   ---------------------------------------------------------------- */
+(function initBackToTop() {
+  const button = document.getElementById('backToTop');
+  if (!button) return;
+
+  const updateVisibility = () => {
+    button.classList.toggle('is-visible', window.scrollY > 400);
+  };
+
+  window.addEventListener('scroll', updateVisibility, { passive: true });
+  updateVisibility();
+
+  button.addEventListener('click', () => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.lenis) {
+      window.lenis.scrollTo(0, { immediate: reducedMotion });
+    } else {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+  });
+})();
+
+/* ----------------------------------------------------------------
+   4. NAVBAR — scroll-based transparency
    ---------------------------------------------------------------- */
 (function initNavbar() {
   const navbar = document.getElementById('navbar');
@@ -83,7 +107,7 @@
 })();
 
 /* ----------------------------------------------------------------
-   4. MOBILE MENU
+  5. MOBILE MENU
    ---------------------------------------------------------------- */
 (function initMobileMenu() {
   const hamburger  = document.getElementById('hamburger');
@@ -109,7 +133,7 @@
 })();
 
 /* ----------------------------------------------------------------
-   5. INTERSECTION OBSERVER — fade/slide animations
+  6. INTERSECTION OBSERVER — fade/slide animations
    ---------------------------------------------------------------- */
 (function initScrollAnimations() {
   const animatedEls = document.querySelectorAll(
@@ -134,7 +158,7 @@
 })();
 
 /* ----------------------------------------------------------------
-   6. 3D TILT EFFECT on portfolio cards and feature images
+  7. 3D TILT EFFECT on portfolio cards and feature images
    ---------------------------------------------------------------- */
 (function initTiltEffect() {
   const tiltEls = document.querySelectorAll('.portfolio-card, .feature-image-wrapper, .testimonial-card');
@@ -157,7 +181,7 @@
 })();
 
 /* ----------------------------------------------------------------
-   7. SMOOTH SCROLL for anchor links
+  8. SMOOTH SCROLL for anchor links
    ---------------------------------------------------------------- */
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
@@ -172,7 +196,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 });
 
 /* ----------------------------------------------------------------
-   8. HERO CANVAS — Premium Mouse-Reactive Particle System
+  9. HERO CANVAS — Premium Mouse-Reactive Particle System
    ---------------------------------------------------------------- */
 (function initHeroCanvas() {
   const canvas = document.getElementById('heroCanvas');
